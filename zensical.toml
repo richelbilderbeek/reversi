@@ -10,6 +10,7 @@ nav = [
   "manual.md",
   "play.md",
   { "Screenshots" = "screenshots.md" },
+  { "History" = "history.md" },
 ]
 
 [project.theme]

@@ -18,3 +18,5 @@ Zensical
 codecov
 io
 qmake
+QBasic
+VCL
