@@ -6,17 +6,7 @@
 #include <iterator>
 #include <sstream>
 
-
-
-
-//Define REVERSI_NO_TEXTCANVAS to build without the TextCanvas class,
-//for example for the WebAssembly version
-#ifndef REVERSI_NO_TEXTCANVAS
-#include "textcanvas.h"
 #include <random>
-#endif
-
-
 
 ribi::reversi::Board::Board(const int size)
   : m_board(size,std::vector<Square>(size,Square::empty))
@@ -185,35 +175,11 @@ ribi::reversi::Square ribi::reversi::Board::Get(const int x, const int y) const 
   return m_board[y][x];
 }
 
-std::string ribi::reversi::Board::GetVersion() noexcept
-{
-  return "2.1";
-}
-
-
-std::vector<std::string> ribi::reversi::Board::GetVersionHistory() noexcept
-{
-  return {
-    "2007-09-24: version 1.0: initial version developed under C++ Builder, called Reversi",
-    "2010-09-24: version 1.1: initial port to Qt Creator",
-    "2013-12-19: version 2.0: split interface in reversi::Board and reversi::Widget",
-    "2014-02-14: version 2.1: use of enum classes, added ToTextCanvas member function"
-  };
-}
-
-
 ribi::reversi::Player ribi::reversi::GetOtherPlayer(const Player player) noexcept
 {
-  switch (player)
-  {
-    case Player::player1: return Player::player2;
-    case Player::player2: return Player::player1;
-    default: assert(!"Should not get here");
-  }
-  assert(!"Should not get here");
-  return Player::player1;
+  assert(player == Player::player1 || player == Player::player2);
+  return player == Player::player1 ? Player::player2 : Player::player1;
 }
-
 
 const std::vector<std::pair<int,int>> ribi::reversi::Board::GetValidMoves(const Player player) const noexcept
 {
@@ -239,14 +205,8 @@ int ribi::reversi::Board::GetSize() const noexcept
 
 ribi::reversi::Square ribi::reversi::Board::PlayerToSquare(const Player player) const noexcept
 {
-  switch (player)
-  {
-    case Player::player1: return Square::player1;
-    case Player::player2: return Square::player2;
-    default:
-      assert(!"Should not get here");
-      return Square::player1;
-  }
+  assert(player == Player::player1 || player == Player::player2);
+  return player == Player::player1 ? Square::player1 : Square::player2;
 }
 
 void ribi::reversi::Board::Set(const int x, const int y, const Square state) noexcept
@@ -256,42 +216,6 @@ void ribi::reversi::Board::Set(const int x, const int y, const Square state) noe
   m_board[y][x] = state;
   assert(Get(x,y)==state);
 }
-
-#ifndef REVERSI_NO_TEXTCANVAS
-const boost::shared_ptr<ribi::TextCanvas> ribi::reversi::Board::ToTextCanvas() const noexcept
-{
-  const int n_rows = static_cast<int>(m_board.size());
-
-  if (n_rows == 0)
-  {
-    return nullptr;
-  }
-
-  const int n_cols = static_cast<int>(m_board[0].size());
-  boost::shared_ptr<TextCanvas> canvas {
-    new TextCanvas(n_cols,n_rows)
-  };
-
-  for(int row=0; row!=n_rows; ++row)
-  {
-    assert(m_board[row].size() == m_board[0].size());
-    for (int col=0; col!=n_cols; ++col)
-    {
-      const Square square = m_board[row][col];
-      char c = ' ';
-      switch (square)
-      {
-        case Square::empty  : c = '.'; break;
-        case Square::player1: c = 'O'; break;
-        case Square::player2: c = 'X'; break;
-        default: assert(!"Should not get here");
-      }
-      canvas->PutChar(col,row,c);
-    }
-  }
-  return canvas;
-}
-#endif // REVERSI_NO_TEXTCANVAS
 
 bool ribi::reversi::operator==(const ribi::reversi::Board& lhs, const ribi::reversi::Board& rhs)
 {
@@ -311,15 +235,9 @@ std::ostream& ribi::reversi::operator<<(std::ostream& os, const ribi::reversi::B
       std::ostream_iterator<std::string>(os,""),
       [](const Square square)
       {
-        switch (square)
-        {
-          case Square::empty  : return ".";
-          case Square::player1: return "1";
-          case Square::player2: return "2";
-          default: assert(!"Should not get here");
-        }
-        assert(!"Should not get here");
-        throw std::logic_error("operator<<(std::ostream& os, const Board& r): Unknown square type");
+        return square == Square::empty ? "."
+          : square == Square::player1 ? "1"
+          : "2";
       }
     );
     os << '\n';
@@ -364,8 +282,9 @@ std::istream& ribi::reversi::operator>>(std::istream& is, ribi::reversi::Board& 
         {
           case '1': r.Set(x,y,Square::player1); break;
           case '2': r.Set(x,y,Square::player2); break;
-          case '.': r.Set(x,y,Square::empty); break;
-          default: assert(!"Should not get here");
+          default:
+            assert(c == '.');
+            r.Set(x,y,Square::empty);
         }
       }
     }

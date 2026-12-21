@@ -15,7 +15,6 @@
 
 namespace ribi {
 
-struct TextCanvas;
 
 namespace reversi {
 
@@ -42,15 +41,12 @@ struct Board
 
   int GetSize() const noexcept;
 
-  static std::string GetVersion() noexcept;
-  static std::vector<std::string> GetVersionHistory() noexcept;
 
   const std::vector<std::pair<int,int>> GetValidMoves(const Player player) const noexcept;
 
   ///Simply sets a square, without any checking
   void Set(const int x, const int y, const Square state) noexcept;
 
-  const boost::shared_ptr<TextCanvas> ToTextCanvas() const noexcept;
 
   private:
   std::vector<std::vector<Square>> m_board;

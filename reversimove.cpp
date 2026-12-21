@@ -36,13 +36,17 @@ boost::shared_ptr<ribi::reversi::Move> ribi::reversi::Move::Parse(
     const std::string b = s.substr(i + 1,s.size() - i - 1);
     assert(std::count(a.begin(),a.end(),',') == 0);
     assert(std::count(b.begin(),b.end(),',') == 0);
-    const int x = boost::lexical_cast<int>(a);
-    const int y = boost::lexical_cast<int>(b);
-    move.reset(new MovePlacePiece(x,y));
-    return move;
+    try
+    {
+      const int x = boost::lexical_cast<int>(a);
+      const int y = boost::lexical_cast<int>(b);
+      move.reset(new MovePlacePiece(x,y));
+    }
+    catch (const boost::bad_lexical_cast&)
+    {
+      //Not a coordinat, so no move
+    }
   }
-
-  assert(move || !move);
   return move;
 }
 

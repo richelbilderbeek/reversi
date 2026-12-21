@@ -82,7 +82,7 @@ ribi::Help ribi::reversi::MenuDialog::GetHelp() const noexcept
     this->GetAbout().GetFileTitle(),
     this->GetAbout().GetFileDescription(),
     {
-      Help::Option('s',"size","set the size of the board (flag can also be omitted, default is 4)")
+      Help::Option('s',"size","set the size of the board (the flag can be omitted, default is 4)")
     },
     {
       "reversi -s 10",

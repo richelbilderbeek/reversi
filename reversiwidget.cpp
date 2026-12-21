@@ -4,21 +4,10 @@
 #include <stdexcept>
 #include <iostream>
 
-
-
-
-
-
 #include "reversimove.h"
 #include "reversiboard.h"
 #include "reversiplayer.h"
-//Define REVERSI_NO_TEXTCANVAS to build without the TextCanvas class,
-//for example for the WebAssembly version
-#ifndef REVERSI_NO_TEXTCANVAS
-#include "textcanvas.h"
 #include <random>
-#endif
-
 
 ribi::reversi::Widget::Widget(const int size)
   : m_board(new Board(size)),
@@ -52,20 +41,6 @@ ribi::reversi::Widget::Widget(const Widget& other)
   assert( m_board !=  other.m_board && "Must be a deep copy");
   assert(m_current_player == other.m_current_player);
   assert(*this == other && "Must be a copy");
-}
-
-ribi::reversi::Widget& ribi::reversi::Widget::operator=(const Widget& other)
-{
-  m_board = boost::shared_ptr<Board>(new Board(*other.m_board));
-  m_current_player = other.m_current_player;
-  m_undo = other.m_undo;
-
-  assert(m_board);
-  assert(*m_board == *other.m_board && "Must be a copy");
-  assert( m_board !=  other.m_board && "Must be a deep copy");
-  assert(m_current_player == other.m_current_player);
-  assert(*this == other && "Must be a copy");
-  return *this;
 }
 
 bool ribi::reversi::Widget::CanDoMove(const boost::shared_ptr<const ribi::reversi::Move> move) const noexcept
@@ -131,18 +106,6 @@ void ribi::reversi::Widget::DoMovePass() noexcept
   TogglePlayer();
 }
 
-ribi::reversi::Player ribi::reversi::Widget::GetOtherPlayer() const noexcept
-{
-  switch (GetCurrentPlayer())
-  {
-    case Player::player1: return Player::player2;
-    case Player::player2: return Player::player1;
-    default: assert(!"Should not get here");
-  }
-  assert(!"Should not get here");
-  return Player::player1;
-}
-
 const std::vector<boost::shared_ptr<ribi::reversi::Move>> ribi::reversi::Widget::GetValidMoves() const noexcept
 {
   std::vector<boost::shared_ptr<Move>> moves;
@@ -161,20 +124,6 @@ const std::vector<boost::shared_ptr<ribi::reversi::Move>> ribi::reversi::Widget:
   return moves;
 }
 
-std::string ribi::reversi::Widget::GetVersion() noexcept
-{
-  return "1.1";
-}
-
-
-std::vector<std::string> ribi::reversi::Widget::GetVersionHistory() noexcept
-{
-  return {
-    "2013-12-19: version 1.0: split off from Reversi",
-    "2014-02-14: version 1.1: use enum classes, added ToTextCanvas"
-  };
-}
-
 ribi::reversi::Winner ribi::reversi::Widget::GetWinner() const noexcept
 {
   //static_assert(std::is_same<ribi::reversi::Widget::player1,Board::player1>(),"");
@@ -182,8 +131,8 @@ ribi::reversi::Winner ribi::reversi::Widget::GetWinner() const noexcept
   if (GetBoard()->GetValidMoves(GetCurrentPlayer()).empty())
   {
     Board r(*m_board);
-    const Player other_player = GetOtherPlayer();
-    if (!r.GetValidMoves(other_player).empty())
+    const Player other_player = ::ribi::reversi::GetOtherPlayer(GetCurrentPlayer());
+    if (r.GetValidMoves(other_player).empty())
     {
       const int n_1 { r.Count(Square::player1) };
       const int n_2 { r.Count(Square::player2) };
@@ -198,44 +147,8 @@ ribi::reversi::Winner ribi::reversi::Widget::GetWinner() const noexcept
 
 void ribi::reversi::Widget::TogglePlayer()
 {
-  switch (GetCurrentPlayer())
-  {
-    case Player::player1: m_current_player = Player::player2; return;
-    case Player::player2: m_current_player = Player::player1; return;
-    default: assert(!"Should not get here");
-  }
+  m_current_player = ::ribi::reversi::GetOtherPlayer(GetCurrentPlayer());
 }
-
-#ifndef REVERSI_NO_TEXTCANVAS
-const boost::shared_ptr<ribi::TextCanvas> ribi::reversi::Widget::ToTextCanvas() const noexcept
-{
-  const int n_rows = m_board->GetSize();
-
-  if (n_rows == 0)
-  {
-    return nullptr;
-  }
-
-  boost::shared_ptr<TextCanvas> canvas {
-    m_board->ToTextCanvas()
-  };
-
-  const char c = canvas->GetChar(m_x,m_y);
-  char d = ' ';
-  switch (c)
-  {
-    case ' ': d = '.'; break;
-    case '.': d = ' '; break;
-    case 'O': d = 'o'; break;
-    case 'X': d = 'x'; break;
-    case 'o': d = 'O'; break;
-    case 'x': d = 'X'; break;
-  }
-  assert(canvas->IsInRange(m_x,m_y));
-  canvas->PutChar(m_x,m_y,d);
-  return canvas;
-}
-#endif // REVERSI_NO_TEXTCANVAS
 
 void ribi::reversi::Widget::Undo()
 {

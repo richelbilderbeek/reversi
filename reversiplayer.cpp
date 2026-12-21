@@ -8,8 +8,8 @@ std::string ribi::reversi::PlayerToStr(const Player player) noexcept
   switch (player)
   {
     case Player::player1: return "player1";
-    case Player::player2: return "player2";
+    default: break;
   }
-  assert(!"Should not get here");
-  return "";
+  assert(player == Player::player2);
+  return "player2";
 }

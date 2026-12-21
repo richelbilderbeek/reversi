@@ -10,7 +10,6 @@
 #include "reversiboard.h"
 #include "reversiwidget.h"
 #include "reversimove.h"
-#include "fileio.h"
 #include <random>
 
 
@@ -31,7 +30,7 @@ void ribi::reversi::MainDialog::Execute(const int size)
       << '\n'
       << "Please enter a move: ";
     std::string s;
-    std::cin >> s;
+    if (!(std::cin >> s)) return; //End of input
     if (s == "quit" || s == "bye" || s == "exit") return;
     if (s == "Hint" || s == "hint" || s == "h" || s == "H" || s == "?")
     {
@@ -62,5 +61,10 @@ void ribi::reversi::MainDialog::Execute(const int size)
       continue;
     }
     w.DoMove(move);
+    if (w.GetWinner() != Winner::no_winner)
+    {
+      std::cout << w << '\n' << "Game over" << '\n';
+      return;
+    }
   }
 }

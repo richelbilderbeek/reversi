@@ -4,18 +4,12 @@
 #include <string>
 #include <vector>
 
-
-
-
 #include <boost/shared_ptr.hpp>
 #include "reversifwd.h"
 #include "reversiplayer.h"
 #include "reversiwinner.h"
 
-
 namespace ribi {
-
-struct TextCanvas;
 
 namespace reversi {
 
@@ -28,9 +22,6 @@ struct Widget
   //Need deep copies, due to m_board
   Widget(const Widget& other);
 
-  //Need deep copies, due to m_board
-  Widget& operator=(const Widget& other);
-
   bool CanDoMove(const boost::shared_ptr<const Move> move) const noexcept;
 
   void DoMove(const boost::shared_ptr<const Move> move) noexcept;
@@ -42,11 +33,7 @@ struct Widget
 
   const std::vector<boost::shared_ptr<Move>> GetValidMoves() const noexcept;
 
-  static std::string GetVersion() noexcept;
-  static std::vector<std::string> GetVersionHistory() noexcept;
   Winner GetWinner() const noexcept;
-
-  const boost::shared_ptr<TextCanvas> ToTextCanvas() const noexcept;
 
   void Undo();
 
@@ -75,8 +62,6 @@ struct Widget
 
   void DoMove(const int x, const int y) noexcept;
   void DoMovePass() noexcept;
-
-  Player GetOtherPlayer() const noexcept;
 
   //Simply sets a square
   //void Set(const int x, const int y, const int state) noexcept;
