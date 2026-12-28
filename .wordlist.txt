@@ -20,3 +20,6 @@ io
 qmake
 QBasic
 VCL
+Devlog
+devlog
+itchio
