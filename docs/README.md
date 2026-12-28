@@ -9,4 +9,4 @@ and one of
 
 - [Building](build.md)
 - [Manual](manual.md)
-- [Play it](play.md)
+- [Play it](play.md), also at [itch.io](https://richelbilderbeek.itch.io/reversi)

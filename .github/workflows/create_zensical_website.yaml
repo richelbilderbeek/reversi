@@ -71,6 +71,12 @@ jobs:
           mkdir docs/game
           cp build/*.html build/*.js build/*.wasm docs/game/
           cp build/*.svg docs/game/ || true
+      # Also used by release_itch.yaml, to upload the game to itch.io
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reversi_web
+          path: docs/game
+          if-no-files-found: error
       - name: Smoke test in a browser
         run: |
           pip install playwright
