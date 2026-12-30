@@ -89,16 +89,17 @@ The requirements of these requirements.
 | R7.6 | A CI script checks the spelling of all Markdown files | Done | [1](https://github.com/richelbilderbeek/reversi/blob/main/reversi_test.cpp#L751) |
 | R7.7 | A CI script checks for broken links | Done | [1](https://github.com/richelbilderbeek/reversi/blob/main/reversi_test.cpp#L757) |
 | R7.8 | A CI script checks that the Debian package installs, runs and uninstalls on clean Debian and Ubuntu systems | Done | [1](https://github.com/richelbilderbeek/reversi/blob/main/reversi_test.cpp#L763) |
+| R7.9 | The game's code coverage is displayed as a badge in the root `README.md` file | Done | [1](https://github.com/richelbilderbeek/reversi/blob/main/reversi_test.cpp#L774) |
 
 ## 8. Website
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R8.1 | There is a Zensical website about the game, that is updated by a CI script | Done | [1](https://github.com/richelbilderbeek/reversi/blob/main/reversi_test.cpp#L774) |
-| R8.2 | The 'Play' page has the game, playable in the browser | Done | [1](https://github.com/richelbilderbeek/reversi/blob/main/reversi_test.cpp#L781) |
-| R8.3 | The 'Devlog' page has the posts of the devlog on itch.io, newest first | Done | [1](https://github.com/richelbilderbeek/reversi/blob/main/reversi_test.cpp#L788) |
-| R8.4 | The visitors of each page are counted with GoatCounter, without using cookies | Done | [1](https://github.com/richelbilderbeek/reversi/blob/main/reversi_test.cpp#L796) |
-| R8.5 | The website has a page called 'Screenshots', which shows screenshots of new features in later releases | Done | [1](https://github.com/richelbilderbeek/reversi/blob/main/reversi_test.cpp#L803), [2](screenshots/Reversi_3_0.png) |
-| R8.6 | The website of the game matches the theme of the game and uses in-game sprites as elements of that theme | Done | [1](https://github.com/richelbilderbeek/reversi/blob/main/reversi_test.cpp#L820), [2](screenshots/website.png) |
+| R8.1 | There is a Zensical website about the game, that is updated by a CI script | Done | [1](https://github.com/richelbilderbeek/reversi/blob/main/reversi_test.cpp#L782) |
+| R8.2 | The 'Play' page has the game, playable in the browser | Done | [1](https://github.com/richelbilderbeek/reversi/blob/main/reversi_test.cpp#L789) |
+| R8.3 | The 'Devlog' page has the posts of the devlog on itch.io, newest first | Done | [1](https://github.com/richelbilderbeek/reversi/blob/main/reversi_test.cpp#L796) |
+| R8.4 | The visitors of each page are counted with GoatCounter, without using cookies | Done | [1](https://github.com/richelbilderbeek/reversi/blob/main/reversi_test.cpp#L804) |
+| R8.5 | The website has a page called 'Screenshots', which shows screenshots of new features in later releases | Done | [1](https://github.com/richelbilderbeek/reversi/blob/main/reversi_test.cpp#L811), [2](screenshots/Reversi_3_0.png) |
+| R8.6 | The website of the game matches the theme of the game and uses in-game sprites as elements of that theme | Done | [1](https://github.com/richelbilderbeek/reversi/blob/main/reversi_test.cpp#L828), [2](screenshots/website.png) |
 
 <!-- markdownlint-enable MD013 -->
