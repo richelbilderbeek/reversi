@@ -31,3 +31,22 @@ site/
 docs/game/
 build/
 itch_build
+/docs/reversi.deb
+
+# Generated when building the Debian package
+/debian/.debhelper/
+/debian/reversi/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/*.substvars
+*.gcda
+*.gcno
+/reversi
+/reversi_test
+/docs/reversi_windows.zip
+moc_*
+qrc_*
+Makefile
+.qmake.stash
+*.o
+__pycache__/

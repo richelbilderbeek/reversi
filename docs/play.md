@@ -6,6 +6,6 @@ The dots show where you can play.
 
 <!-- markdownlint-disable MD033 --><!-- Need HTML here -->
 
-<iframe src="game/reversi.html" width="420" height="480" scrolling="no" style="border: 0"></iframe>
+<iframe src="game/reversi.html" title="Reversi" width="460" height="540" scrolling="no" style="border: 0"></iframe>
 
 <!-- markdownlint-enable MD033 -->

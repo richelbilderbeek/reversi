@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- The middle of the board at the start of a game -->
+  <rect width="64" height="64" rx="4" fill="rgb(0,96,0)"/>
+  <g stroke="#000" stroke-width="1">
+    <path d="M4 4h56v56H4z" fill="#404040"/>
+    <path d="M18 18h14v14H18zM32 32h14v14H32z" fill="#f00"/>
+    <path d="M32 18h14v14H32zM18 32h14v14H18z" fill="#00f"/>
+    <path d="M4 18h14v14H4zM18 4h14v14H18zM46 4h14v14H46zM46 32h14v14H46zM32 46h14v14H32zM4 46h14v14H4z" fill="#202020"/>
+  </g>
+  <g fill="#f00" stroke="#000">
+    <circle cx="39" cy="11" r="2.5"/>
+    <circle cx="53" cy="25" r="2.5"/>
+    <circle cx="11" cy="39" r="2.5"/>
+    <circle cx="25" cy="53" r="2.5"/>
+  </g>
+</svg>

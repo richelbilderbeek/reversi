@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Reversi
+GenericName=Board game
+Comment=Flank the pieces of the other player
+Exec=/usr/games/reversi
+Icon=reversi
+Terminal=false
+Categories=Game;BoardGame;
+Keywords=reversi;board;strategy;two players;

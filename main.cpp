@@ -1,12 +1,17 @@
+#include <QApplication>
 
-
-
-#include "reversimenudialog.h"
-
+#include "qtreversiwindow.h"
 
 int main(int argc, char * argv[])
 {
-  const std::vector<std::string> args { ribi::MenuDialog::ConvertArguments(argc,argv) };
-  return ribi::reversi::MenuDialog().Execute(args);
+  QApplication application(argc, argv);
+  QtReversiWindow window;
+#ifdef Q_OS_WASM
+  // In the browser, the game fills the web page, without a window frame
+  window.setWindowFlags(Qt::FramelessWindowHint);
+  window.showMaximized();
+#else
+  window.show();
+#endif
+  return application.exec();
 }
-

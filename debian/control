@@ -1,0 +1,19 @@
+Source: reversi
+Section: games
+Priority: optional
+Maintainer: Richèl Bilderbeek <richel@richelbilderbeek.nl>
+Build-Depends: debhelper-compat (= 13), qt6-base-dev
+Standards-Version: 4.6.2
+Homepage: https://richelbilderbeek.github.io/reversi/
+Vcs-Git: https://github.com/richelbilderbeek/reversi.git
+Vcs-Browser: https://github.com/richelbilderbeek/reversi
+Rules-Requires-Root: no
+
+Package: reversi
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: qt6-qpa-plugins, qt6-wayland
+Description: classic board game for two players
+ Put your pieces on the board, so that these flank the pieces of the
+ other player: these pieces get your color. The player that has the
+ most pieces at the end wins.

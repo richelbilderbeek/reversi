@@ -1,39 +1,32 @@
-# Building
+# Build
 
-Requires Qt and Boost.
+Reversi is programmed in C++17 and [Qt 6](https://www.qt.io).
 
-The code the game uses from Richèl Bilderbeek's other repositories
-is copied into this one:
-
-- [DotMatrix](https://github.com/richelbilderbeek/DotMatrix), in the `dot_matrix` folder
-- [RibiClasses](https://github.com/richelbilderbeek/RibiClasses), in the `ribi_classes` folder
-
-Build the desktop version:
+On Debian or Ubuntu:
 
 ```bash
-qmake ReversiDesktop.pro
+sudo apt install build-essential qt6-base-dev
+qmake6 reversi.pro
 make
+./reversi
 ```
 
-Or build the console version:
+To build and run the tests:
 
 ```bash
-qmake ReversiConsole.pro
+qmake6 reversi_test.pro
 make
+./reversi_test
 ```
 
-## Online version
-
-The online version only needs Qt 6 and the Boost headers,
-and not the other repositories.
-Use the `qmake` from a single-threaded Qt for WebAssembly installation,
-with the matching
-[Emscripten](https://doc.qt.io/qt-6/wasm.html) version:
+To build the Debian package:
 
 ```bash
-qmake ReversiWebAssembly.pro BOOST_INCLUDE_DIR=/path/to/boost_headers
-make
+sudo apt install build-essential debhelper qt6-base-dev
+dpkg-buildpackage --build=binary --no-sign
 ```
 
-[GitHub Actions](https://github.com/richelbilderbeek/reversi/blob/main/.github/workflows/create_zensical_website.yaml)
-builds the online version and puts it on this website.
+To work on the game in Qt Creator, open `reversi.pro`.
+
+See the workflow `.github/workflows/build_game.yaml`
+for how the browser and Windows versions are built.

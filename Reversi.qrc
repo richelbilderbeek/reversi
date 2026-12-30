@@ -1,5 +1,0 @@
-<RCC>
-    <qresource prefix="/GameReversi/images">
-        <file>ReversiIcon.png</file>
-    </qresource>
-</RCC>

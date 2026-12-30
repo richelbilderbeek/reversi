@@ -9,12 +9,17 @@ extra_javascript = [
   "javascripts/goatcounter.js",
 ]
 
+# The theme of the website matches the theme of the game
+extra_css = [
+  "stylesheets/reversi.css",
+]
+
 nav = [
   { "Start" = "README.md"},
-  "build.md",
-  "manual.md",
   "play.md",
   { "Screenshots" = "screenshots.md" },
+  { "Requirements" = "requirements.md" },
+  "build.md",
   { "History" = "history.md" },
   { "Devlog" = "devlog.md" },
 ]
@@ -22,10 +27,10 @@ nav = [
 [project.theme]
 # https://zensical.org/docs/setup/basics/?h=theme#theme-variant
 variant = "classic"
-palette.primary = "green"
+palette.primary = "custom"
 
-favicon = "reversi_icon.png"
-logo = "reversi_icon.png"
+favicon = "reversi.svg"
+logo = "reversi.svg"
 
 # https://zensical.org/docs/setup/language/
 language = "en"
